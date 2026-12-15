@@ -82,7 +82,7 @@ U = "vem_cf"
 LINKED = (
     Linked(U, os.path.join(_HERE, "varispeed_emus.s"),
            reference=(0x400d6500,
-                      "f6fbd8c9ae787131c24c12ab99a6c9c241a7421f658526cfb9017e0fe45b3e7d")),
+                      "2eaf4417dae86d23c82305e6ad02452636de2167f1f43f393c86d37cb022002b")),
 )
 
 _X = bytes.fromhex
