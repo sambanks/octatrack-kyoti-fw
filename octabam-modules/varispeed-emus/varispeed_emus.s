@@ -2862,7 +2862,8 @@ rp_swap_ui:
 |             from on (that pasted VARI page) -> the exit, PTCH 0; else nothing moves.
 | First sight also moves an older build's NEIGHBOR park in (rp_migrate). A machine's track
 | (FLEX + a machine's signature, rp_bpt) is never touched, on either machine (rp_bpt: rp_gate_m reads 0, nothing
-| moves; rp_prev settles at 0, so the frame hook stops re-polling it until the next forget). HOLD (a RELOAD or bulk write in progress) touches nothing. Returns
+| moves; with no PTCH parked rp_prev settles at 0, so the frame hook stops re-polling it until the next
+| forget). HOLD (a RELOAD or bulk write in progress) touches nothing. Returns
 | d0 = domain<<1 | swapped. Keeps everything else.
 rp_swap_m:
         lea     -36(%sp),%sp
@@ -2886,11 +2887,17 @@ rp_swap_m:
         beq     .sm_same                | HOLD: the Part is being written
         move.l  %d0,%d3                 | d3 = the byte before
         movea.l %a0,%a1                 | a1 -> rp_prev[2t + m]
-        move.b  %d4,(%a1)               | settled at the gate, on a present machine's track too: its
-        bsr     part_base               |   g is 0 (rp_gate_m), so the frame hook stops re-polling it
-        bsr     rp_bpm                  |   every frame; the next forget (a Part apply: every pattern
-        tst.l   %d0                     |   start) polls it again. a0 = the part's block
-        bne     .sm_same                | a present machine's track: VARISPEED keeps off it
+        bsr     part_base               | a0 = the part's block
+        bsr     rp_bpm
+        tst.l   %d0
+        beq.s   .sm_ours
+        bsr     rp_offs                 | a present machine's track: VARISPEED keeps off it. With no
+        tst.b   (%a0,%d7.l)             |   PTCH parked (VP_m 0) its byte settles at the gate (0:
+        bne     .sm_same                |   rp_gate_m), so the frame hook stops re-polling it every
+        move.b  %d4,(%a1)               |   frame; a park keeps the byte, so FLEX again makes the exit
+        bra     .sm_same
+.sm_ours:
+        move.b  %d4,(%a1)
         moveq   #0,%d0
         move.b  (PART_B).l,%d0
         move.l  #PART_STRIDE,%d5

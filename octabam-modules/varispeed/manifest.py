@@ -100,8 +100,8 @@ def _shared_source_cave(modules):
 # the unit linked at the standalone image's address, as the author's build links it (tools/build_varispeed.py
 # checks both): plain, and beside BLACKPYRAMIDS_303 (VEM_BP)
 _REFERENCES = {
-    "plain": (0x400d6500, "65ad58ff399231694d623e1c09177564748c6fe2a2c8c07a7507441ba92c4f21"),
-    "vem_bp": (0x400d6500, "990cfd4b751672346cc9952a7e069cccc8302d8b09dad226693b98ef379a8cc5"),
+    "plain": (0x400d6500, "ff93c64577e57f417133c83cb1bea7ed42212d35c57dd6c049b145d0c660e541"),
+    "vem_bp": (0x400d6500, "187a305290dbb12271a5da763cac2db409e26cea2ae4a3478390404d8c867284"),
 }
 
 
