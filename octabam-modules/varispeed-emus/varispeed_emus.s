@@ -364,6 +364,17 @@ vem_frame:
         add.l   %d3,%d1
         tst.b   (%a0,%d1.l)
         beq     .vf_plain
+        moveq   #-1,%d0                 | forgotten (-1) on a present machine's track: rp_swap_m never
+        cmp.b   (%a0,%d1.l),%d0         |   moves anything there and leaves it -1, so the poll (vf_win,
+        bne.s   .vf_poll                |   rp_gate_m, rp_sync: ~1,000 instructions) would repeat every
+        move.l  %d2,%d1                 |   frame for nothing. Skip it while the track stays a machine's:
+        bsr     part_base               |   a0 = the Part's block
+        bsr     rp_bpm                  |   d0 = 1: a machine this build plays
+        tst.l   %d0
+        beq.s   .vf_poll                | not (any more): poll as before
+        lea     vf_eng(%pc),%a0         | what the poll would leave: no verdict
+        clr.b   0(%a0,%d2.l)
+        bra     .vf_plain
 .vf_poll:
         bsr     vf_win                  | this track's live bytes another Part's than the DB's
         bne     .vf_frz                 |   current one (a Part switch): no poll (VEM11, fix 3;
