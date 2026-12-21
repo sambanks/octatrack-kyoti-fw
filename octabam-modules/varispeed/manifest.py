@@ -100,8 +100,8 @@ def _shared_source_cave(modules):
 # the unit linked at the standalone image's address with the octabam poll (tools/build_varispeed.py
 # checks both): plain, and beside BLACKPYRAMIDS_303 (VEM_BP)
 _REFERENCES = {
-    "plain": (0x400d6500, "e867036dd6ef1bacaa78d2bd3d386207d27f3907a29c4e0c657c80f0861c90ba"),
-    "vem_bp": (0x400d6500, "45cf83edcdb8ba4aed62154670416e099dce8e478750b4b3c2de498241351fca"),
+    "plain": (0x400d6500, "d2ac6616c67bd9054241c867628aa5f6d725152805e5ca34c6042c69d51c6462"),
+    "vem_bp": (0x400d6500, "5606a20b7ffeec497daaf024321d11783d9e27566b73b1a34db2fdc1084eeb86"),
 }
 
 
